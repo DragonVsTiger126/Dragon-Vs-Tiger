@@ -11,7 +11,8 @@
       --card: #141821;
       --text: #f3f5f8;
       --muted: #a3adbf;
-      --accent: #e03e2f;
+      --maroon: #6e161d;
+      --maroon-dark: #430a0f;
       --accent-2: #f5b041;
       --border: #252c3b;
     }
@@ -41,22 +42,66 @@
     h1 { margin: 0 0 10px; font-size: 1.65rem; line-height: 1.25; }
     h2 { margin: 0 0 12px; font-size: 1.2rem; color: var(--accent-2); }
     p { margin: 0 0 12px; color: var(--muted); }
+
     .btn {
-      display: inline-block; width: 100%; text-align: center;
-      background: var(--accent); color: #fff; text-decoration: none;
-      font-weight: 800; padding: 14px 18px; border-radius: 10px;
-      font-size: 1.05rem; margin-top: 6px;
+      position: relative;
+      overflow: hidden;
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 15px 18px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      margin-top: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 8px 24px rgba(110, 22, 29, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.15s ease, filter 0.15s ease;
     }
-    .btn:hover { opacity: 0.92; }
-    .logo-box {
-      display: flex; justify-content: center; margin: 6px 0 14px;
+    .btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.08) 35%,
+        rgba(255, 255, 255, 0.55) 50%,
+        rgba(255, 255, 255, 0.08) 65%,
+        transparent 100%
+      );
+      animation: shineSweep 3.2s infinite;
     }
-    .logo-box img {
-      width: 210px; max-width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
-      border-radius: 16px; border: 1px solid var(--border);
+    @keyframes shineSweep {
+      0% { left: -130%; }
+      55% { left: 160%; }
+      100% { left: 160%; }
     }
+    .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .hero-logo {
+      display: flex;
+      justify-content: center;
+      margin-top: 14px;
+    }
+    .hero-logo img {
+      width: 220px;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
     .shots {
-      display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 14px;
+      display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 8px;
     }
     @media (min-width: 600px) { .shots { grid-template-columns: 1fr 1fr; } }
     .shots img {
@@ -97,6 +142,9 @@
       <a class="btn" href="https://github.com/DragonVsTiger126/Dragon-Vs-Tiger/releases/download/v1.0.0/DOC-20261224-WA0000.apk">
         download now &ndash; register today &ndash; claim your welcome bonus!
       </a>
+      <div class="hero-logo">
+        <img src="logo.jpg" alt="Dragon Vs Tiger Logo" />
+      </div>
     </section>
 
     <section class="card">
@@ -114,9 +162,6 @@
 
     <section class="card">
       <h2>Preview</h2>
-      <div class="logo-box">
-        <img src="logo.jpg" alt="Game Logo" />
-      </div>
       <div class="shots">
         <img src="shot-a.jpg" alt="Gameplay Screenshot 1" />
         <img src="shot-b.jpg" alt="Gameplay Screenshot 2" />
